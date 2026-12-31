@@ -1,12 +1,13 @@
-
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
   <title>Cierre de Farmacia por Voz</title>
   <style>
     :root {
-      --bg: #f4f7f9;
+      --bg: #0f172a;
       --card: #ffffff;
       --primary: #0b6e99;
       --primary-dark: #085170;
@@ -35,7 +36,7 @@
       color: #fff;
       padding: 16px 16px 14px;
       text-align: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
       position: sticky;
       top: 0;
       z-index: 20;
@@ -45,6 +46,58 @@
     header p { font-size: 0.8rem; opacity: 0.9; margin-top: 2px; }
 
     .container { max-width: 560px; margin: 0 auto; padding: 14px; }
+
+    /* Recuadro manual de fecha y turno */
+    .shift-box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .shift-box-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .shift-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-group label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #f8fafc;
+      outline: none;
+    }
+    .field-group input:focus,
+    .field-group select:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
 
     /* Tabs de 3 categorías */
     .tabs {
@@ -105,7 +158,7 @@
       border-radius: 18px;
       padding: 18px 16px;
       text-align: center;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
       margin-bottom: 14px;
     }
 
@@ -193,10 +246,10 @@
       align-items: center;
       margin: 12px 2px 8px;
     }
-    .section-header h2 { font-size: 0.98rem; font-weight: 700; }
+    .section-header h2 { font-size: 0.98rem; font-weight: 700; color: #f1f5f9; }
     .filter-toggle {
       font-size: 0.8rem;
-      color: var(--primary);
+      color: #38bdf8;
       background: none;
       border: none;
       font-weight: 700;
@@ -213,9 +266,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       border-left: 5px solid var(--border);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
     }
     .record-item[data-cat="Frascos"] { border-left-color: var(--frascos); }
     .record-item[data-cat="Inyectables"] { border-left-color: var(--inyectables); }
@@ -233,25 +286,41 @@
       color: var(--text);
     }
 
+    .rec-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
     .qty-controls { display: flex; align-items: center; gap: 6px; }
     .qty-btn {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: #f1f5f9;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
       cursor: pointer;
     }
     .qty-val { min-width: 24px; text-align: center; font-weight: 800; font-size: 1rem; }
+
     .del-btn {
-      background: none;
-      border: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left-width: 2px;
+      border-radius: 8px;
       color: var(--danger);
-      font-size: 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      width: 34px;
+      height: 34px;
       cursor: pointer;
-      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 6px;
     }
 
     .empty-msg {
@@ -269,12 +338,12 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
+      background: #1e293b;
+      border-top: 1px solid #334155;
       padding: 10px 14px;
       display: flex;
       justify-content: center;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
       z-index: 30;
     }
 
@@ -298,19 +367,19 @@
       background: var(--card);
       border-radius: 16px;
       padding: 16px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
       margin-bottom: 14px;
     }
     .report-title { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 2px; }
-    .report-date { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+    .report-meta { font-size: 0.86rem; font-weight: 700; color: var(--text); margin-bottom: 14px; }
 
     .report-block { margin-bottom: 16px; }
     .report-block h3 {
       font-size: 0.96rem;
       font-weight: 800;
-      padding: 6px 10px;
+      padding: 7px 10px;
       border-radius: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
     }
@@ -318,9 +387,24 @@
     .report-block.Inyectables h3 { background: #ede9fe; color: #6d28d9; }
     .report-block.Tabletas h3 { background: #d1fae5; color: #047857; }
 
-    .report-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    .report-table td { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; }
-    .report-table td:last-child { text-align: right; font-weight: 800; width: 70px; }
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .report-cell {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-bottom: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+    }
+    .report-cell strong { font-weight: 800; white-space: nowrap; }
 
     .report-total {
       border-top: 2px solid var(--border);
@@ -371,10 +455,46 @@
     .toast.show { opacity: 1; }
 
     @media print {
-      header, .bottom-bar, .action-grid, #registroView { display: none !important; }
-      body { background: #fff; padding: 0; }
+      @page { size: letter portrait; margin: 10mm; }
+      header, .shift-box, .bottom-bar, .action-grid, #registroView { display: none !important; }
+      body { background: #fff; padding: 0; font-size: 10pt; }
       #cierreView { display: block !important; }
-      .report-card { box-shadow: none; padding: 0; }
+      .container { max-width: 100%; padding: 0; }
+      .report-card { box-shadow: none; padding: 0; margin: 0; border-radius: 0; }
+
+      .report-block {
+        margin: 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: page;
+        page-break-after: always;
+      }
+      .report-block:last-of-type {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      .report-block h3 {
+        border: 1.5px solid #0f172a;
+        border-radius: 0;
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .report-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border: 1.5px solid #0f172a;
+        border-radius: 0;
+      }
+      .report-cell {
+        border-color: #0f172a;
+        padding: 5px 7px;
+        font-size: 8.6pt;
+      }
+      .report-total {
+        margin-top: 12px;
+        border-top: 2px solid #0f172a;
+      }
     }
   </style>
 </head>
@@ -388,6 +508,30 @@
 <div id="toast" class="toast"></div>
 
 <main class="container">
+  <!-- RECUADRO MANUAL DE FECHA Y TURNO -->
+  <section class="shift-box" aria-label="Fecha y turno del cierre">
+    <div class="shift-box-title">
+      <span>🗓️ Datos del cierre</span>
+      <button type="button" class="filter-toggle" onclick="useYesterdayForShiftC()">Día anterior (Turno C)</button>
+    </div>
+    <div class="shift-grid">
+      <div class="field-group">
+        <label for="shiftDateInput">Fecha del cierre</label>
+        <input type="date" id="shiftDateInput" onchange="updateShiftMeta()" />
+      </div>
+      <div class="field-group">
+        <label for="shiftSelect">Turno</label>
+        <select id="shiftSelect" onchange="updateShiftMeta()">
+          <option value="Turno A">Turno A</option>
+          <option value="Turno B">Turno B</option>
+          <option value="Turno C">Turno C</option>
+          <option value="Turno de la tarde">Turno de la tarde</option>
+          <option value="Turno de noche">Turno de noche</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
   <!-- VISTA DE REGISTRO -->
   <section id="registroView">
     <div class="tabs">
@@ -429,7 +573,7 @@
   <section id="cierreView">
     <div class="report-card" id="reportCard">
       <div class="report-title">Reporte de Cierre de Turno</div>
-      <div class="report-date" id="reportDate"></div>
+      <div class="report-meta" id="reportMeta"></div>
       <div id="reportBody"></div>
     </div>
 
@@ -448,12 +592,24 @@
 
 <script>
   const STORAGE_KEY = 'farmacia_cierre_voz_v1';
+  const META_KEY = 'farmacia_cierre_meta_v1';
   const CATS = ['Frascos', 'Inyectables', 'Tabletas'];
+
+  function getLocalIsoDate(offsetDays = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offsetDays);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
 
   let state = {
     currentCat: 'Frascos',
     showAll: false,
-    records: []
+    records: [],
+    shiftDate: getLocalIsoDate(0),
+    shiftName: 'Turno C'
   };
 
   try {
@@ -461,8 +617,65 @@
     if (saved) state.records = JSON.parse(saved);
   } catch (e) {}
 
+  try {
+    const savedMeta = JSON.parse(localStorage.getItem(META_KEY) || 'null');
+    if (savedMeta) {
+      if (savedMeta.shiftDate) state.shiftDate = savedMeta.shiftDate;
+      if (savedMeta.shiftName) state.shiftName = savedMeta.shiftName;
+    }
+  } catch (e) {}
+
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records)); } catch (e) {}
+  }
+
+  function saveMeta() {
+    try {
+      localStorage.setItem(META_KEY, JSON.stringify({
+        shiftDate: state.shiftDate,
+        shiftName: state.shiftName
+      }));
+    } catch (e) {}
+  }
+
+  function initShiftInputs() {
+    const dateEl = document.getElementById('shiftDateInput');
+    const shiftEl = document.getElementById('shiftSelect');
+    dateEl.value = state.shiftDate;
+    if ([...shiftEl.options].some(o => o.value === state.shiftName)) {
+      shiftEl.value = state.shiftName;
+    }
+  }
+
+  function updateShiftMeta() {
+    state.shiftDate = document.getElementById('shiftDateInput').value || getLocalIsoDate(0);
+    state.shiftName = document.getElementById('shiftSelect').value;
+    saveMeta();
+    if (document.getElementById('cierreView').style.display === 'block') {
+      renderReportMeta();
+    }
+  }
+
+  function useYesterdayForShiftC() {
+    state.shiftDate = getLocalIsoDate(-1);
+    state.shiftName = 'Turno C';
+    initShiftInputs();
+    saveMeta();
+    showToast('Fecha cambiada al día anterior (Turno C)');
+    if (document.getElementById('cierreView').style.display === 'block') {
+      renderReportMeta();
+    }
+  }
+
+  function formatDisplayDate(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
+    const [y, m, d] = iso.split('-');
+    return `${d}/${m}/${y}`;
+  }
+
+  function renderReportMeta() {
+    document.getElementById('reportMeta').textContent =
+      `Fecha: ${formatDisplayDate(state.shiftDate)} · ${state.shiftName}`;
   }
 
   function showToast(msg) {
@@ -492,7 +705,6 @@
     renderList();
   }
 
-  // Números en palabras en español
   const WORD_NUMS = {
     'uno':1,'una':1,'un':1,'dos':2,'tres':3,'cuatro':4,'cinco':5,'seis':6,'siete':7,'ocho':8,'nueve':9,'diez':10,
     'once':11,'doce':12,'trece':13,'catorce':14,'quince':15,'dieciseis':16,'dieciséis':16,'diecisiete':17,
@@ -514,11 +726,9 @@
     let text = raw.trim().replace(/[.,;:]+$/g, '');
     if (!text) return null;
 
-    // Detectar categoría automática si la mencionó
     const autoCat = detectCategory(text);
     const cat = autoCat || state.currentCat;
 
-    // Buscar número al final (en dígitos)
     let qty = 1;
     let name = text;
 
@@ -527,7 +737,6 @@
       name = endNum[1].trim();
       qty = parseInt(endNum[2], 10) || 1;
     } else {
-      // Buscar número en palabras al final (ej. "treinta y cinco" o "quince")
       const tokens = text.toLowerCase().split(/\s+/);
       const last = tokens[tokens.length - 1];
       const prev = tokens[tokens.length - 2];
@@ -544,7 +753,6 @@
 
     name = name.replace(/\s+(?:cantidad|se dieron|fueron|son)$/i, '').trim();
     if (!name) name = text;
-    // Capitalizar primera letra
     name = name.charAt(0).toUpperCase() + name.slice(1);
 
     return { name, qty: Math.max(1, qty), cat };
@@ -597,7 +805,6 @@
   }
 
   function renderList() {
-    // Actualizar contadores
     let totalUnits = 0;
     CATS.forEach(c => {
       const units = state.records.filter(r => r.cat === c).reduce((s, r) => s + r.qty, 0);
@@ -625,10 +832,12 @@
             </select>
           </div>
         </div>
-        <div class="qty-controls">
-          <button class="qty-btn" onclick="changeQty(${r.id}, -1)">−</button>
-          <span class="qty-val">${r.qty}</span>
-          <button class="qty-btn" onclick="changeQty(${r.id}, 1)">+</button>
+        <div class="rec-actions">
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${r.id}, -1)">−</button>
+            <span class="qty-val">${r.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${r.id}, 1)">+</button>
+          </div>
           <button class="del-btn" onclick="deleteRec(${r.id})" aria-label="Eliminar">✕</button>
         </div>
       </div>
@@ -639,7 +848,6 @@
     return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
 
-  // Reconocimiento de voz
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   let recognition = null;
   let isListening = false;
@@ -685,7 +893,6 @@
     }
   }
 
-  // Cierre consolidado
   function buildSummary() {
     const summary = {};
     CATS.forEach(c => { summary[c] = new Map(); });
@@ -707,9 +914,7 @@
     document.getElementById('bottomBar').style.display = 'none';
     document.getElementById('cierreView').style.display = 'block';
 
-    const now = new Date();
-    document.getElementById('reportDate').textContent =
-      `Fecha: ${now.toLocaleDateString()} · ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+    renderReportMeta();
 
     const summary = buildSummary();
     let html = '';
@@ -727,11 +932,11 @@
       if (rows.length === 0) {
         html += `<p style="font-size:0.85rem;color:#64748b;padding:4px 8px;">Sin salidas registradas.</p>`;
       } else {
-        html += `<table class="report-table">`;
+        html += `<div class="report-grid">`;
         rows.forEach(row => {
-          html += `<tr><td>${escapeHtml(row.name)}</td><td>${row.qty}</td></tr>`;
+          html += `<div class="report-cell"><span>${escapeHtml(row.name)}</span><strong>${row.qty}</strong></div>`;
         });
-        html += `</table>`;
+        html += `</div>`;
       }
       html += `</div>`;
     });
@@ -748,28 +953,21 @@
 
   function copyReport() {
     const summary = buildSummary();
-    const now = new Date();
-    let text = `CIERRE DE FARMACIA - ${now.toLocaleDateString()} ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-`;
+    let text = `CIERRE DE FARMACIA - Fecha: ${formatDisplayDate(state.shiftDate)} | ${state.shiftName}\n`;
     let grandUnits = 0;
 
     CATS.forEach(cat => {
       const rows = Array.from(summary[cat].values()).sort((a, b) => a.name.localeCompare(b.name, 'es'));
       const subUnits = rows.reduce((s, x) => s + x.qty, 0);
       grandUnits += subUnits;
-      text += `
---- ${cat.toUpperCase()} (${subUnits}) ---
-`;
+      text += `\n--- ${cat.toUpperCase()} (${subUnits}) ---\n`;
       if (rows.length === 0) {
-        text += `(Sin salidas)
-`;
+        text += `(Sin salidas)\n`;
       } else {
-        rows.forEach(r => { text += `• ${r.name}: ${r.qty}
-`; });
+        rows.forEach(r => { text += `• ${r.name}: ${r.qty}\n`; });
       }
     });
-    text += `
-TOTAL GENERAL: ${grandUnits} unidades`;
+    text += `\nTOTAL GENERAL: ${grandUnits} unidades`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => showToast('Listado copiado para pegar'));
@@ -793,6 +991,7 @@ TOTAL GENERAL: ${grandUnits} unidades`;
     showToast('Listo para nuevo turno');
   }
 
+  initShiftInputs();
   renderList();
 </script>
 </body>
