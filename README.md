@@ -3,21 +3,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Cierre de Farmacia por Voz</title>
+  <title>Cierre por Voz</title>
   <style>
     :root {
       --bg: #0f172a;
-      --card: #ffffff;
+      --card: #152030;
+      --card-soft: #1b283b;
       --primary: #0b6e99;
       --primary-dark: #085170;
       --accent: #0d9488;
-      --danger: #dc2626;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --frascos: #0284c7;
-      --inyectables: #7c3aed;
-      --tabletas: #059669;
+      --danger: #f87171;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #2b3b52;
+      --frascos: #38bdf8;
+      --inyectables: #a78bfa;
+      --tabletas: #34d399;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -36,12 +37,12 @@
       padding: 16px 16px 14px;
       text-align: center;
       box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-      position: sticky;
-      top: 0;
+      position: static;
       z-index: 20;
     }
 
-    header p { font-size: 0.8rem; opacity: 0.9; margin-top: 2px; }
+    header h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.2px; }
+    header p { font-size: 0.8rem; opacity: 0.92; margin-top: 2px; }
 
     .container { max-width: 560px; margin: 0 auto; padding: 14px; }
 
@@ -50,7 +51,7 @@
       background: var(--card);
       border-radius: 16px;
       padding: 12px 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
       margin-bottom: 14px;
       border: 1px solid var(--border);
     }
@@ -58,7 +59,7 @@
     .shift-box-title {
       font-size: 0.8rem;
       font-weight: 800;
-      color: var(--primary-dark);
+      color: #7dd3fc;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       margin-bottom: 8px;
@@ -88,13 +89,14 @@
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--text);
-      background: #f8fafc;
+      background: var(--bg);
+      color-scheme: dark;
       outline: none;
     }
     .field-group input:focus,
     .field-group select:focus {
-      border-color: var(--primary);
-      background: #fff;
+      border-color: var(--frascos);
+      background: var(--card-soft);
     }
 
     /* Tabs de 3 categorías */
@@ -123,7 +125,7 @@
 
     .tab-btn .badge {
       font-size: 0.72rem;
-      background: #e2e8f0;
+      background: var(--card-soft);
       color: var(--text);
       padding: 1px 8px;
       border-radius: 999px;
@@ -133,30 +135,31 @@
     .tab-btn.active[data-cat="Frascos"] {
       border-color: var(--frascos);
       color: var(--frascos);
-      background: #e0f2fe;
+      background: rgba(56, 189, 248, 0.14);
     }
     .tab-btn.active[data-cat="Inyectables"] {
       border-color: var(--inyectables);
       color: var(--inyectables);
-      background: #ede9fe;
+      background: rgba(167, 139, 250, 0.14);
     }
     .tab-btn.active[data-cat="Tabletas"] {
       border-color: var(--tabletas);
       color: var(--tabletas);
-      background: #d1fae5;
+      background: rgba(52, 211, 153, 0.14);
     }
     .tab-btn.active .badge {
-      background: rgba(0,0,0,0.1);
+      background: rgba(255,255,255,0.08);
       color: inherit;
     }
 
     /* Tarjeta de dictado */
     .mic-card {
       background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px 16px;
       text-align: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
       margin-bottom: 14px;
     }
 
@@ -166,6 +169,7 @@
       margin-bottom: 12px;
       font-weight: 600;
     }
+    .mic-label strong { color: var(--text); }
 
     .mic-btn {
       width: 112px;
@@ -185,7 +189,7 @@
 
     .mic-btn:active { transform: scale(0.95); }
     .mic-btn.listening {
-      background: var(--danger);
+      background: #dc2626;
       animation: pulse 1.3s infinite;
       box-shadow: 0 6px 22px rgba(220, 38, 38, 0.45);
     }
@@ -222,9 +226,12 @@
       border: 1.5px solid var(--border);
       border-radius: 10px;
       font-size: 0.95rem;
+      background: var(--bg);
+      color: var(--text);
       outline: none;
     }
-    .manual-row input:focus { border-color: var(--primary); }
+    .manual-row input::placeholder { color: var(--muted); }
+    .manual-row input:focus { border-color: var(--frascos); }
 
     .btn-add {
       background: var(--accent);
@@ -259,6 +266,7 @@
 
     .record-item {
       background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
       display: flex;
@@ -266,22 +274,23 @@
       justify-content: space-between;
       gap: 10px;
       border-left: 5px solid var(--border);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
     }
     .record-item[data-cat="Frascos"] { border-left-color: var(--frascos); }
     .record-item[data-cat="Inyectables"] { border-left-color: var(--inyectables); }
     .record-item[data-cat="Tabletas"] { border-left-color: var(--tabletas); }
 
     .rec-info { flex: 1; min-width: 0; }
-    .rec-name { font-weight: 700; font-size: 0.95rem; word-break: break-word; }
+    .rec-name { font-weight: 700; font-size: 0.95rem; word-break: break-word; color: var(--text); }
     .rec-meta { font-size: 0.75rem; color: var(--muted); display: flex; gap: 8px; align-items: center; margin-top: 2px; }
     .cat-select {
       font-size: 0.74rem;
-      padding: 2px 4px;
+      padding: 2px 6px;
       border-radius: 6px;
       border: 1px solid var(--border);
-      background: #f8fafc;
+      background: var(--bg);
       color: var(--text);
+      color-scheme: dark;
     }
 
     .rec-actions {
@@ -297,16 +306,17 @@
       height: 32px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: #f1f5f9;
+      background: var(--card-soft);
+      color: var(--text);
       font-size: 1.08rem;
       font-weight: 700;
       cursor: pointer;
     }
-    .qty-val { min-width: 24px; text-align: center; font-weight: 800; font-size: 1rem; }
+    .qty-val { min-width: 24px; text-align: center; font-weight: 800; font-size: 1rem; color: #f8fafc; }
 
     .del-btn {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
+      background: #2b151a;
+      border: 1px solid #6b2633;
       border-left-width: 2px;
       border-radius: 8px;
       color: var(--danger);
@@ -327,6 +337,7 @@
       font-size: 0.88rem;
       padding: 24px 12px;
       background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 12px;
     }
 
@@ -341,7 +352,7 @@
       padding: 10px 14px;
       display: flex;
       justify-content: center;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.35);
       z-index: 30;
     }
 
@@ -363,12 +374,13 @@
     #cierreView { display: none; }
     .report-card {
       background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
       margin-bottom: 14px;
     }
-    .report-title { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 2px; }
+    .report-title { font-size: 1.15rem; font-weight: 800; color: #7dd3fc; margin-bottom: 2px; }
     .report-meta { font-size: 0.86rem; font-weight: 700; color: var(--text); margin-bottom: 14px; }
 
     .report-block { margin-bottom: 16px; }
@@ -381,14 +393,14 @@
       display: flex;
       justify-content: space-between;
     }
-    .report-block.Frascos h3 { background: #e0f2fe; color: #0369a1; }
-    .report-block.Inyectables h3 { background: #ede9fe; color: #6d28d9; }
-    .report-block.Tabletas h3 { background: #d1fae5; color: #047857; }
+    .report-block.Frascos h3 { background: rgba(56, 189, 248, 0.14); color: var(--frascos); }
+    .report-block.Inyectables h3 { background: rgba(167, 139, 250, 0.14); color: var(--inyectables); }
+    .report-block.Tabletas h3 { background: rgba(52, 211, 153, 0.14); color: var(--tabletas); }
 
     .report-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
     }
@@ -398,11 +410,12 @@
       align-items: center;
       gap: 8px;
       padding: 6px 10px;
-      border-bottom: 1px solid #cbd5e1;
-      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
       font-size: 0.9rem;
+      color: var(--text);
     }
-    .report-cell strong { font-weight: 800; white-space: nowrap; }
+    .report-cell strong { font-weight: 800; color: #f8fafc; white-space: nowrap; }
 
     .report-total {
       border-top: 2px solid var(--border);
@@ -411,6 +424,7 @@
       justify-content: space-between;
       font-size: 1rem;
       font-weight: 800;
+      color: #f8fafc;
     }
 
     .action-grid {
@@ -423,14 +437,14 @@
       padding: 12px 10px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
-      background: #fff;
+      background: var(--card);
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
       color: var(--text);
     }
     .btn-sec.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn-sec.danger { background: #fee2e2; color: var(--danger); border-color: #fecaca; grid-column: span 2; }
+    .btn-sec.danger { background: #2b151a; color: var(--danger); border-color: #6b2633; grid-column: span 2; }
 
     .toast {
       position: fixed;
@@ -438,6 +452,7 @@
       left: 50%;
       transform: translateX(-50%);
       background: #1e293b;
+      border: 1px solid #475569;
       color: #fff;
       padding: 9px 16px;
       border-radius: 999px;
@@ -455,10 +470,11 @@
     @media print {
       @page { size: letter portrait; margin: 10mm; }
       header, .shift-box, .bottom-bar, .action-grid, #registroView { display: none !important; }
-      body { background: #fff; padding: 0; font-size: 10pt; }
+      body { background: #fff; color: #0f172a; padding: 0; font-size: 10pt; }
       #cierreView { display: block !important; }
       .container { max-width: 100%; padding: 0; }
-      .report-card { box-shadow: none; padding: 0; margin: 0; border-radius: 0; }
+      .report-card { box-shadow: none; border: none; padding: 0; margin: 0; border-radius: 0; background: #fff; }
+      .report-title, .report-meta, .report-cell, .report-cell strong, .report-total { color: #0f172a; }
 
       .report-block {
         margin: 0;
@@ -499,7 +515,7 @@
 <body>
 
 <header>
-  <h1>Cierre de Farmacia por Voz</h1>
+  <h1>Cierre por Voz</h1>
   <p>Frascos · Inyectables · Tabletas</p>
 </header>
 
@@ -510,7 +526,6 @@
   <section class="shift-box" aria-label="Fecha y turno del cierre">
     <div class="shift-box-title">
       <span>🗓️ Datos del cierre</span>
-      <button type="button" class="filter-toggle" onclick="useYesterdayForShiftC()">Día anterior (Turno C)</button>
     </div>
     <div class="shift-grid">
       <div class="field-group">
@@ -589,8 +604,8 @@
 </div>
 
 <script>
-  const STORAGE_KEY = 'farmacia_cierre_voz_v1';
-  const META_KEY = 'farmacia_cierre_meta_v1';
+  const STORAGE_KEY = 'cierre_voz_v1';
+  const META_KEY = 'cierre_meta_v1';
   const CATS = ['Frascos', 'Inyectables', 'Tabletas'];
 
   function getLocalIsoDate(offsetDays = 0) {
@@ -928,7 +943,7 @@
       html += `<div class="report-block ${cat}">
         <h3><span>${cat.toUpperCase()}</span><span>${subUnits} unid.</span></h3>`;
       if (rows.length === 0) {
-        html += `<p style="font-size:0.85rem;color:#64748b;padding:4px 8px;">Sin salidas registradas.</p>`;
+        html += `<p style="font-size:0.85rem;color:#94a3b8;padding:4px 8px;">Sin salidas registradas.</p>`;
       } else {
         html += `<div class="report-grid">`;
         rows.forEach(row => {
@@ -951,7 +966,7 @@
 
   function copyReport() {
     const summary = buildSummary();
-    let text = `CIERRE DE FARMACIA - Fecha: ${formatDisplayDate(state.shiftDate)} | ${state.shiftName}\n`;
+    let text = `CIERRE DE TURNO - Fecha: ${formatDisplayDate(state.shiftDate)} | ${state.shiftName}\n`;
     let grandUnits = 0;
 
     CATS.forEach(cat => {
