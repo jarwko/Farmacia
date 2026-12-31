@@ -41,7 +41,6 @@
       z-index: 20;
     }
 
-    header h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.2px; }
     header p { font-size: 0.8rem; opacity: 0.9; margin-top: 2px; }
 
     .container { max-width: 560px; margin: 0 auto; padding: 14px; }
